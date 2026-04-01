@@ -7,7 +7,8 @@
     android:layout_height="match_parent"
     tools:context=".MainActivity">
 
-    <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    <LinearLayout
+        xmlns:android="http://schemas.android.com/apk/res/android"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
@@ -15,14 +16,43 @@
         android:background="@color/background_light">
 
         <TextView
+            android:id="@+id/question_text_view"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/question_text"
-            android:textSize="@dimen/text_size_title"
+            android:textSize="24sp"
             android:textColor="@color/purple_500"
-            android:padding="@dimen/padding_large"
+            android:padding="24dp"
             android:gravity="center"/>
 
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="16dp">
+
+            <!-- Заменено Button на ImageButton -->
+            <ImageButton
+                android:id="@+id/prev_button"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="8dp"
+                android:background="?android:attr/selectableItemBackground"
+                android:contentDescription="@string/prev_button_description"
+                android:src="@drawable/arrow_left" />
+
+
+            <!-- Заменено Button на ImageButton -->
+            <ImageButton
+                android:id="@+id/next_button"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/arrow_right"
+                android:contentDescription="@string/next_button_description"
+                android:background="?android:attr/selectableItemBackground"
+                android:layout_margin="8dp"/>
+
+        </LinearLayout>
 
         <LinearLayout
             android:layout_width="wrap_content"
@@ -34,20 +64,22 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/true_button"
-                android:textSize="@dimen/text_size_button"
-                android:layout_margin="@dimen/margin_medium"/>
-
+                android:textSize="18sp"
+                android:layout_margin="8dp"/>
 
             <Button
                 android:id="@+id/false_button"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/false_button"
-                android:textSize="@dimen/text_size_button"
-                android:layout_margin="@dimen/margin_medium"/>
+                android:textSize="18sp"
+                android:layout_margin="8dp"/>
 
         </LinearLayout>
 
     </LinearLayout>
+
+
+
 
 </androidx.constraintlayout.widget.ConstraintLayout>
