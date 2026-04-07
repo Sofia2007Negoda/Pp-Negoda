@@ -12,6 +12,15 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.DroidQuest">
         <activity
+            android:name=".activity_deceit"
+            android:exported="false" />
+        <activity
+            android:name=".activity_deceit2"
+            android:exported="false" />
+        <activity
+            android:name=".activity_deceit.xml"
+            android:exported="false" />
+        <activity
             android:name=".MainActivity"
             android:exported="true">
             <intent-filter>

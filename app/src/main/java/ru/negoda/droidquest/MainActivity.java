@@ -1,6 +1,7 @@
 package ru.negoda.droidquest;
 
 import androidx.appcompat.app.AppCompatActivity;
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -10,13 +11,19 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 public class MainActivity extends AppCompatActivity {
-    private static final String TAG = "QuestActivity";  // константа для логирования
-    private static final String KEY_INDEX = "index";  // ключ для сохранения индекса
+    private static final String TAG = "QuestActivity";
+    private static final String KEY_INDEX = "index";
+    private static final int REQUEST_CODE_DECEIT = 0;
+
+
     private Button mTrueButton;
     private Button mFalseButton;
     private ImageButton mNextButton;
     private ImageButton mPrevButton;
     private TextView mQuestionTextView;
+    private Button mDeceitButton;
+
+    private boolean mIsDeceiver = false;
 
     private Question[] mQuestionBank;
     private int mCurrentIndex = 0;
@@ -27,9 +34,6 @@ public class MainActivity extends AppCompatActivity {
         Log.d(TAG, "onCreate(Bundle) вызван");
         setContentView(R.layout.activity_main);
 
-
-
-        // Инициализация массива вопросов
         mQuestionBank = new Question[] {
                 new Question(R.string.question_text, true),
                 new Question(R.string.question_2, false),
@@ -41,26 +45,21 @@ public class MainActivity extends AppCompatActivity {
                 new Question(R.string.question_8, true),
                 new Question(R.string.question_9, true),
                 new Question(R.string.question_10, false)
-
         };
 
-
-
-        // Получаем ссылки на виджеты
         mTrueButton = findViewById(R.id.true_button);
         mFalseButton = findViewById(R.id.false_button);
         mQuestionTextView = findViewById(R.id.question_text_view);
         mNextButton = findViewById(R.id.next_button);
         mPrevButton = findViewById(R.id.prev_button);
+        mDeceitButton = findViewById(R.id.deceit_button);
 
-        // Восстановление сохраненного индекса (если есть)
         if (savedInstanceState != null) {
             mCurrentIndex = savedInstanceState.getInt(KEY_INDEX, 0);
+            mIsDeceiver = savedInstanceState.getBoolean("is_deceiver", false);
             Log.d(TAG, "Восстановлен индекс: " + mCurrentIndex);
         }
 
-
-        // Обработчик кнопки "Да"
         mTrueButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -68,7 +67,6 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        // Обработчик кнопки "Нет"
         mFalseButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -76,23 +74,33 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        // Кнопка "Далее"
         mNextButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 mCurrentIndex = (mCurrentIndex + 1) % mQuestionBank.length;
+                mIsDeceiver = false; // сбрабатывает  флаг при смене вопроса
                 updateQuestion();
             }
         });
 
-        // Кнопка "Назад"
         mPrevButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 mCurrentIndex = (mCurrentIndex - 1 + mQuestionBank.length) % mQuestionBank.length;
+                mIsDeceiver = false; // сбрасывает флаг при смене вопроса
                 updateQuestion();
             }
         });
+
+        mDeceitButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                boolean answerIsTrue = mQuestionBank[mCurrentIndex].isAnswerTrue();
+                Intent intent = activity_deceit.newIntent(MainActivity.this, answerIsTrue);
+                startActivityForResult(intent, REQUEST_CODE_DECEIT);
+            }
+        });
+
         mQuestionTextView.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -101,9 +109,25 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-
         updateQuestion();
     }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+
+        if (resultCode != RESULT_OK) {
+            return;
+        }
+
+        if (requestCode == REQUEST_CODE_DECEIT) {
+            if (data != null) {
+                mIsDeceiver = activity_deceit.wasAnswerShown(data);
+                Log.d(TAG, "Был подсмотрен ответ: " + mIsDeceiver);
+            }
+        }
+    }
+
     @Override
     protected void onStart() {
         super.onStart();
@@ -133,14 +157,14 @@ public class MainActivity extends AppCompatActivity {
         super.onDestroy();
         Log.d(TAG, "onDestroy() вызван");
     }
+
     @Override
     protected void onSaveInstanceState(Bundle outState) {
         super.onSaveInstanceState(outState);
         Log.d(TAG, "onSaveInstanceState() вызван");
         outState.putInt(KEY_INDEX, mCurrentIndex);
+        outState.putBoolean("is_deceiver", mIsDeceiver);
     }
-
-
 
     private void updateQuestion() {
         int question = mQuestionBank[mCurrentIndex].getTextResId();
@@ -151,10 +175,15 @@ public class MainActivity extends AppCompatActivity {
         boolean answerIsTrue = mQuestionBank[mCurrentIndex].isAnswerTrue();
 
         int messageResId;
-        if (userPressedTrue == answerIsTrue) {
-            messageResId = R.string.correct_toast;
+
+        if (mIsDeceiver) {
+            messageResId = R.string.judgment_toast;
         } else {
-            messageResId = R.string.incorrect_toast;
+            if (userPressedTrue == answerIsTrue) {
+                messageResId = R.string.correct_toast;
+            } else {
+                messageResId = R.string.incorrect_toast;
+            }
         }
 
         Toast.makeText(this, messageResId, Toast.LENGTH_SHORT).show();

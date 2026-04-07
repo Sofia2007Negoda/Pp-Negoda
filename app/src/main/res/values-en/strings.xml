@@ -15,7 +15,12 @@
     <string name="question_8">Android uses Dalvik virtual machine</string>
     <string name="question_9">The latest version of Android is called Android 15</string>
     <string name="question_10">Android apps can only be written in Java</string>
-    <string name="prev_button_description">Previous question</string>
-    <string name="next_button_description">Next question</string>
+    <string name="prev_button_description">Previous</string>
+    <string name="next_button_description">Next</string>
+    <string name="warning_text">Are you sure you want to cheat?</string>
+    <string name="show_answer_button">Show Answer</string>
+    <string name="deceit_button">Cheat!</string>
+    <string name="judgment_toast">Cheating is not allowed.</string>
+
 
 </resources>
