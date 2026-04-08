@@ -1,5 +1,6 @@
 package ru.negoda.bookdepository;
 
+import android.content.Intent;  // ДОБАВИТЬ ЭТОТ ИМПОРТ
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -26,6 +27,12 @@ public class BookListFragment extends Fragment {
         return view;
     }
 
+    @Override
+    public void onResume() {
+        super.onResume();
+        updateUI();  // Обновляем список при возврате
+    }
+
     private void updateUI() {
         BookLab bookLab = BookLab.get(getActivity());
         List<Book> books = bookLab.getBooks();
@@ -50,6 +57,7 @@ public class BookListFragment extends Fragment {
             mReadedCheckBox = itemView.findViewById(R.id.list_item_book_readed_check_box);
             itemView.setOnClickListener(this);
         }
+
         public void bind(Book book) {
             mBook = book;
             mTitleTextView.setText(mBook.getTitle());
@@ -60,15 +68,18 @@ public class BookListFragment extends Fragment {
 
         @Override
         public void onClick(View v) {
-            android.widget.Toast.makeText(v.getContext(),
-                    "Книга: " + mBook.getTitle(),
-                    android.widget.Toast.LENGTH_SHORT).show();
+            // ЗАПУСКАЕМ BookActivity С ПЕРЕДАЧЕЙ ID КНИГИ
+            Intent intent = BookActivity.newIntent(getActivity(), mBook.getId());
+            startActivity(intent);
         }
     }
+
     private class BookAdapter extends RecyclerView.Adapter<BookHolder> {
         private List<Book> mBooks;
 
-        public BookAdapter(List<Book> books) { mBooks = books; }
+        public BookAdapter(List<Book> books) {
+            mBooks = books;
+        }
 
         @Override
         public BookHolder onCreateViewHolder(ViewGroup parent, int viewType) {
@@ -82,6 +93,8 @@ public class BookListFragment extends Fragment {
         }
 
         @Override
-        public int getItemCount() { return mBooks.size(); }
+        public int getItemCount() {
+            return mBooks.size();
+        }
     }
 }

@@ -26,10 +26,16 @@ public class BookLab {
         return sBookLab;
     }
 
-    public List<Book> getBooks() { return mBooks; }
+    public List<Book> getBooks() {
+        return mBooks;
+    }
+
+
     public Book getBook(UUID id) {
         for (Book book : mBooks) {
-            if (book.getId().equals(id)) return book;
+            if (book.getId().equals(id)) {
+                return book;
+            }
         }
         return null;
     }
