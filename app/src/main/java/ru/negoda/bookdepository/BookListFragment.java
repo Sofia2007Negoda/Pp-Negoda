@@ -68,10 +68,11 @@ public class BookListFragment extends Fragment {
 
         @Override
         public void onClick(View v) {
-            // ЗАПУСКАЕМ BookActivity С ПЕРЕДАЧЕЙ ID КНИГИ
-            Intent intent = BookActivity.newIntent(getActivity(), mBook.getId());
+            // замена активити на пэйджерактивити
+            Intent intent = BookPagerActivity.newIntent(getActivity(), mBook.getId());
             startActivity(intent);
         }
+
     }
 
     private class BookAdapter extends RecyclerView.Adapter<BookHolder> {
