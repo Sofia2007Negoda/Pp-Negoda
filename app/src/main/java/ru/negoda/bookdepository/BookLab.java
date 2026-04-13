@@ -30,7 +30,6 @@ public class BookLab {
         return mBooks;
     }
 
-
     public Book getBook(UUID id) {
         for (Book book : mBooks) {
             if (book.getId().equals(id)) {
@@ -38,5 +37,10 @@ public class BookLab {
             }
         }
         return null;
+    }
+
+
+    public void addBook(Book book) {
+        mBooks.add(book);
     }
 }

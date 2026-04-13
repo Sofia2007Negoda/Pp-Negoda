@@ -84,15 +84,15 @@ public class BookFragment extends Fragment {
             mDateTextView.setText(sdf.format(mBook.getDate()));
         }
 
-        // Шаг 8: кнопка для выбора даты
+        // Шаг 8
         mDateButton = v.findViewById(R.id.book_date_button);
         if (mDateButton == null) {
-            // Если кнопки нет в макете, используем TextView как кнопку
+
             mDateButton = new Button(getActivity());
         }
-        updateDate();  // Шаг 13: устанавливаем текст на кнопке
+        updateDate();
 
-        // Шаг 8 и 11: обработчик нажатия кнопки с вызовом диалога и установкой целевого фрагмента
+
         mDateButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -117,13 +117,13 @@ public class BookFragment extends Fragment {
         return v;
     }
 
-    // Шаг 13: метод updateDate() для обновления кнопки с датой
+    // Шаг 13:
     private void updateDate() {
         SimpleDateFormat sdf = new SimpleDateFormat("dd.MM.yyyy", Locale.getDefault());
         mDateButton.setText(sdf.format(mBook.getDate()));
     }
 
-    // Шаг 12: метод onActivityResult для получения результата из диалога
+    // Шаг 12:
     @Override
     public void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
@@ -133,7 +133,7 @@ public class BookFragment extends Fragment {
         if (requestCode == REQUEST_DATE) {
             Date date = (Date) data.getSerializableExtra(DatePickerFragment.EXTRA_DATE);
             mBook.setDate(date);
-            updateDate();  // Шаг 13: обновляем кнопку
+            updateDate();  // Шаг 13: обновила кнопку
             Log.d(TAG, "Дата обновлена: " + date);
         }
     }
