@@ -24,7 +24,7 @@ public class BookListFragment extends Fragment {
     private RecyclerView mBookRecyclerView;
     private BookAdapter mAdapter;
 
-    //  переменная для подзаголовка
+    // переменная для подзаголовка
     private boolean mSubtitleVisible = false;
 
     // Шаг 6: включение меню во фрагменте
@@ -57,10 +57,12 @@ public class BookListFragment extends Fragment {
 
         // переключение текста для подзаголовка
         MenuItem subtitleItem = menu.findItem(R.id.menu_item_show_subtitle);
-        if (mSubtitleVisible) {
-            subtitleItem.setTitle(R.string.hide_subtitle);
-        } else {
-            subtitleItem.setTitle(R.string.show_subtitle);
+        if (subtitleItem != null) {
+            if (mSubtitleVisible) {
+                subtitleItem.setTitle(R.string.hide_subtitle);
+            } else {
+                subtitleItem.setTitle(R.string.show_subtitle);
+            }
         }
     }
 
@@ -97,7 +99,7 @@ public class BookListFragment extends Fragment {
         }
     }
 
-    // Шаг 14: обновление списка и подзаголовка
+    // ШАГ 8 ИЗ 13 ТЕМЫ: обновление списка и подзаголовка
     private void updateUI() {
         BookLab bookLab = BookLab.get(getActivity());
         List<Book> books = bookLab.getBooks();
@@ -106,7 +108,6 @@ public class BookListFragment extends Fragment {
             mBookRecyclerView.setAdapter(mAdapter);
         } else {
             mAdapter.setBooks(books);
-            mAdapter.notifyDataSetChanged();
         }
         updateSubtitle();
     }
@@ -149,11 +150,11 @@ public class BookListFragment extends Fragment {
             mBooks = books;
         }
 
-        // Метод для обновления списка книг в адаптере
+        //  метод для обновления списка книг в адаптере
         public void setBooks(List<Book> books) {
             mBooks = books;
+            notifyDataSetChanged(); // Современный способ — notifyDataSetChanged()
         }
-
         @Override
         public BookHolder onCreateViewHolder(ViewGroup parent, int viewType) {
             LayoutInflater inflater = LayoutInflater.from(getActivity());

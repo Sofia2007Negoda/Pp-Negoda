@@ -9,23 +9,43 @@ public class Book {
     private Date mDate;
     private boolean mReaded;
 
+    // Конструктор по умолчанию
     public Book() {
-        mId = UUID.randomUUID();
+        this(UUID.randomUUID());
+    }
+
+    // Шаг 5: конструктор с параметром UUID
+    public Book(UUID id) {
+        mId = id;
         mDate = new Date();
+        mTitle = "";
     }
 
     public UUID getId() {
-        return mId; }
+        return mId;
+    }
+
     public String getTitle() {
-        return mTitle; }
+        return mTitle;
+    }
+
     public void setTitle(String title) {
-        mTitle = title; }
+        mTitle = title;
+    }
+
     public Date getDate() {
-        return mDate; }
+        return mDate;
+    }
+
     public void setDate(Date date) {
-        mDate = date; }
+        mDate = date;
+    }
+
     public boolean isReaded() {
-        return mReaded; }
+        return mReaded;
+    }
+
     public void setReaded(boolean readed) {
-        mReaded = readed; }
+        mReaded = readed;
+    }
 }

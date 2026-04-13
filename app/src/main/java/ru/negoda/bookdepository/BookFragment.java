@@ -87,11 +87,9 @@ public class BookFragment extends Fragment {
         // Шаг 8
         mDateButton = v.findViewById(R.id.book_date_button);
         if (mDateButton == null) {
-
             mDateButton = new Button(getActivity());
         }
         updateDate();
-
 
         mDateButton.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -117,13 +115,21 @@ public class BookFragment extends Fragment {
         return v;
     }
 
-    // Шаг 13:
+    // ШАГ 7 ИЗ 13 ТЕМЫ: сохранение изменений в базе данных
+    @Override
+    public void onPause() {
+        super.onPause();
+        BookLab.get(getActivity()).updateBook(mBook);
+        Log.d(TAG, "Книга сохранена в БД: " + mBook.getTitle());
+    }
+
+
     private void updateDate() {
         SimpleDateFormat sdf = new SimpleDateFormat("dd.MM.yyyy", Locale.getDefault());
         mDateButton.setText(sdf.format(mBook.getDate()));
     }
 
-    // Шаг 12:
+
     @Override
     public void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
@@ -133,7 +139,7 @@ public class BookFragment extends Fragment {
         if (requestCode == REQUEST_DATE) {
             Date date = (Date) data.getSerializableExtra(DatePickerFragment.EXTRA_DATE);
             mBook.setDate(date);
-            updateDate();  // Шаг 13: обновила кнопку
+            updateDate();  //  обновила кнопку
             Log.d(TAG, "Дата обновлена: " + date);
         }
     }
