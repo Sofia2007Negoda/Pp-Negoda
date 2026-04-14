@@ -23,6 +23,7 @@ public class BookListFragment extends Fragment {
 
     private RecyclerView mBookRecyclerView;
     private BookAdapter mAdapter;
+    private TextView mEmptyView;  // Добавьте переменную
 
     // переменная для подзаголовка
     private boolean mSubtitleVisible = false;
@@ -39,6 +40,7 @@ public class BookListFragment extends Fragment {
         View view = inflater.inflate(R.layout.fragment_book_list, container, false);
         mBookRecyclerView = view.findViewById(R.id.book_recycler_view);
         mBookRecyclerView.setLayoutManager(new LinearLayoutManager(getActivity()));
+        mEmptyView = view.findViewById(R.id.empty_view);  // В onCreateView добавьте
         updateUI();
         return view;
     }
@@ -99,15 +101,26 @@ public class BookListFragment extends Fragment {
         }
     }
 
-    // ШАГ 8 ИЗ 13 ТЕМЫ: обновление списка и подзаголовка
+    // Обновление списка и подзаголовка (с пустым представлением)
     private void updateUI() {
         BookLab bookLab = BookLab.get(getActivity());
         List<Book> books = bookLab.getBooks();
-        if (mAdapter == null) {
-            mAdapter = new BookAdapter(books);
-            mBookRecyclerView.setAdapter(mAdapter);
+
+        if (books.isEmpty()) {
+            // Если список пуст, показываем сообщение, скрываем RecyclerView
+            mBookRecyclerView.setVisibility(View.GONE);
+            mEmptyView.setVisibility(View.VISIBLE);
         } else {
-            mAdapter.setBooks(books);
+            // Если есть книги, показываем RecyclerView, скрываем сообщение
+            mBookRecyclerView.setVisibility(View.VISIBLE);
+            mEmptyView.setVisibility(View.GONE);
+
+            if (mAdapter == null) {
+                mAdapter = new BookAdapter(books);
+                mBookRecyclerView.setAdapter(mAdapter);
+            } else {
+                mAdapter.setBooks(books);
+            }
         }
         updateSubtitle();
     }
@@ -150,11 +163,12 @@ public class BookListFragment extends Fragment {
             mBooks = books;
         }
 
-        //  метод для обновления списка книг в адаптере
+        // метод для обновления списка книг в адаптере
         public void setBooks(List<Book> books) {
             mBooks = books;
-            notifyDataSetChanged(); // Современный способ — notifyDataSetChanged()
+            notifyDataSetChanged();
         }
+
         @Override
         public BookHolder onCreateViewHolder(ViewGroup parent, int viewType) {
             LayoutInflater inflater = LayoutInflater.from(getActivity());

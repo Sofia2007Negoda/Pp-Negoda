@@ -89,16 +89,16 @@ public class BookLab {
         }
     }
 
-    // Выполнение запроса
+    // ЗАДАНИЕ 3: Выполнение запроса с сортировкой по дате (новые сверху)
     private BookCursorWrapper queryBooks(String whereClause, String[] whereArgs) {
         Cursor cursor = mDatabase.query(
                 BookTable.NAME,
-                null, // все столбцы
-                whereClause,
-                whereArgs,
-                null, // groupBy
-                null, // having
-                null  // orderBy
+                null,                           // все столбцы
+                whereClause,                    // условие WHERE
+                whereArgs,                      // аргументы WHERE
+                null,                           // groupBy
+                null,                           // having
+                BookTable.Cols.DATE + " DESC"   // orderBy: сортировка по дате (новые сверху)
         );
         return new BookCursorWrapper(cursor);
     }
