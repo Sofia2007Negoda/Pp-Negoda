@@ -49,10 +49,41 @@
             android:textSize="16sp" />
 
         <Button
-            android:id="@+id/book_date_button"
-            android:layout_width="wrap_content"
+            android:id="@+id/book_report"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp" />
+            android:text="@string/book_report_text"
+            android:drawableLeft="@android:drawable/ic_menu_send"
+            android:padding="12dp"/>
+
+
+        <!--ДОП ЗАДАНИЕ 1 ШАГ -->
+        <Button
+            android:id="@+id/book_search_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Открыть книгу в браузере"
+            android:backgroundTint="@android:color/holo_blue_dark" />
+
+        <!-- ШАГ 2  для выбора и отправки изображения -->
+        <Button
+            android:id="@+id/book_select_image_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Выбрать обложку"
+            android:backgroundTint="@android:color/holo_orange_dark" />
+
+        <Button
+            android:id="@+id/book_send_image_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Отправить обложку"
+            android:backgroundTint="@android:color/holo_green_dark"
+            android:enabled="false" />
+
 
     </LinearLayout>
 </ScrollView>

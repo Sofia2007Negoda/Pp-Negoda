@@ -23,7 +23,6 @@ public class BookPagerActivity extends AppCompatActivity {
         intent.putExtra(EXTRA_BOOK_ID, bookId);
         return intent;
     }
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -48,7 +47,6 @@ public class BookPagerActivity extends AppCompatActivity {
                 return mBooks.size();
             }
         });
-
         for (int i = 0; i < mBooks.size(); i++) {
             if (mBooks.get(i).getId().equals(bookId)) {
                 mViewPager.setCurrentItem(i);

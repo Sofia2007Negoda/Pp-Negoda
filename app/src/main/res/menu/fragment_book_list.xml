@@ -5,11 +5,15 @@
         android:id="@+id/menu_item_new_book"
         android:icon="@drawable/ic_menu_add"
         android:title="@string/new_book"
-
         app:showAsAction="ifRoom|withText" />
     <item
         android:id="@+id/menu_item_show_subtitle"
         android:title="@string/show_subtitle"
-
+        app:showAsAction="ifRoom" />
+    <!-- ЗАДАНИЕ 3: Поделиться списком книг -->
+    <item
+        android:id="@+id/menu_item_share"
+        android:icon="@android:drawable/ic_menu_share"
+        android:title="Поделиться списком"
         app:showAsAction="ifRoom" />
 </menu>
