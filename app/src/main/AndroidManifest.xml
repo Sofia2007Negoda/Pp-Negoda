@@ -2,6 +2,16 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="ru.negoda.bookdepository">
 
+
+    <!-- Разрешение на использование камеры -->
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <!-- Объявляем использование камеры (required="false" - приложение работает и без камеры) -->
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
+
+
     <application
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
@@ -23,5 +33,20 @@
             android:parentActivityName=".BookListActivity">
         </activity>
 
+
+        <!-- FileProvider для работы с камерой на Android 7.0+ (API 24+)
+             Преобразует file:// URI в безопасные content:// URI -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="ru.negoda.bookdepository.provider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/provider_paths" />
+        </provider>
+
+
     </application>
+
 </manifest>

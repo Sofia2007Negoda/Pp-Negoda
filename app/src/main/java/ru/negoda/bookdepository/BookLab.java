@@ -4,7 +4,9 @@ import android.content.ContentValues;
 import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
+import android.os.Environment;  // ШАГ 5: импорт для работы с внешним хранилищем
 
+import java.io.File;  // ШАГ 5: импорт для работы с файлами
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -112,4 +114,18 @@ public class BookLab {
         values.put(BookTable.Cols.READED, book.isReaded() ? 1 : 0);
         return values;
     }
+
+    // ==================== ШАГ 5 ====================
+    // Метод для получения файла фотографии книги
+    // Возвращает File object для сохранения фото обложки книги
+    // Фото сохраняются в директории Pictures приложения во внешнем хранилище
+    // ===============================================
+    public File getPhotoFile(Book book) {
+        File externalFilesDir = mContext.getExternalFilesDir(Environment.DIRECTORY_PICTURES);
+        if (externalFilesDir == null) {
+            return null;
+        }
+        return new File(externalFilesDir, book.getPhotoFilename());
+    }
+    // ==================== КОНЕЦ ШАГА 5 ====================
 }
